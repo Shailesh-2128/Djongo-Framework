@@ -1,0 +1,131 @@
+{% extends "base.html" %}
+{% block title %}{{ post.title }}{% endblock %}
+{% block content %}
+  <article class="mx-auto" style="max-width: 760px;">
+    <!-- Header section with improved visual hierarchy -->
+    <header class="mb-5">
+      {% if post.category %}
+        <div class="mb-3">
+          <a href="{{ post.category.get_absolute_url }}" class="badge bg-primary text-decoration-none fs-6 px-3 py-2">
+            {{ post.category.name }}
+          </a>
+        </div>
+      {% endif %}
+      
+      <h1 class="display-5 fw-bold mb-3">{{ post.title }}</h1>
+      
+      <div class="d-flex align-items-center text-muted mb-4">
+        <span class="me-3">
+          <i class="far fa-calendar me-1"></i>
+          {{ post.published_at|date:"M d, Y" }}
+        </span>
+        {% comment %} Optional: Add reading time if available {% endcomment %}
+        {% comment %} <span class="me-3">
+          <i class="far fa-clock me-1"></i>
+          5 min read
+        </span> {% endcomment %}
+      </div>
+      
+      {% if post.excerpt %}
+        <div class="lead text-muted p-3 bg-light rounded mb-4">
+          {{ post.excerpt }}
+        </div>
+      {% endif %}
+    </header>
+
+    <!-- Featured image placeholder - add if your post model has an image field -->
+    {% comment %} {% if post.featured_image %}
+      <div class="mb-5">
+        <img src="{{ post.featured_image.url }}" alt="{{ post.title }}" class="img-fluid rounded shadow">
+        {% if post.featured_image_caption %}
+          <figcaption class="text-center text-muted mt-2 small">{{ post.featured_image_caption }}</figcaption>
+        {% endif %}
+      </div>
+    {% endif %} {% endcomment %}
+
+    <!-- Content section with improved typography -->
+    <div class="content fs-5 lh-base">
+      {{ post.body|linebreaks }}
+    </div>
+
+    <!-- Tags section with improved styling -->
+    {% if post.tags.all %}
+      <div class="mt-5 pt-4 border-top">
+        <h5 class="mb-3">Tags</h5>
+        <div>
+          {% for t in post.tags.all %}
+            <a href="{{ t.get_absolute_url }}" class="badge bg-light text-dark text-decoration-none fs-6 me-2 mb-2 px-3 py-2 border">
+              #{{ t.name }}
+            </a>
+          {% endfor %}
+        </div>
+      </div>
+    {% endif %}
+
+    <!-- Optional: Author bio section -->
+    {% comment %} {% if post.author %}
+      <div class="mt-5 pt-4 border-top">
+        <div class="d-flex align-items-center">
+          <div class="flex-shrink-0">
+            <img src="{{ post.author.profile_picture.url|default:'/static/images/default-avatar.png' }}" 
+                 alt="{{ post.author.get_full_name }}" 
+                 class="rounded-circle" width="60" height="60">
+          </div>
+          <div class="flex-grow-1 ms-3">
+            <h5 class="mb-1">{{ post.author.get_full_name }}</h5>
+            <p class="text-muted mb-2 small">{{ post.author.bio|default:"Author of this post" }}</p>
+            <div class="d-flex">
+              {% if post.author.twitter %}
+                <a href="{{ post.author.twitter }}" class="text-muted me-3"><i class="fab fa-twitter"></i></a>
+              {% endif %}
+              {% if post.author.linkedin %}
+                <a href="{{ post.author.linkedin }}" class="text-muted me-3"><i class="fab fa-linkedin"></i></a>
+              {% endif %}
+              {% if post.author.website %}
+                <a href="{{ post.author.website }}" class="text-muted"><i class="fas fa-globe"></i></a>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+      </div>
+    {% endif %} {% endcomment %}
+
+    <!-- Optional: Related posts section -->
+    {% comment %} {% if related_posts %}
+      <div class="mt-5 pt-4 border-top">
+        <h4 class="mb-4">Related Posts</h4>
+        <div class="row">
+          {% for related in related_posts %}
+            <div class="col-md-6 mb-3">
+              <div class="card border-0 h-100">
+                <div class="card-body">
+                  <h5 class="card-title">{{ related.title }}</h5>
+                  <p class="card-text text-muted small">{{ related.excerpt|truncatewords:15 }}</p>
+                  <a href="{{ related.get_absolute_url }}" class="btn btn-sm btn-outline-primary">Read More</a>
+                </div>
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+    {% endif %} {% endcomment %}
+  </article>
+
+  <!-- Optional: Newsletter signup after post -->
+  {% comment %} <div class="bg-light py-5 mt-5">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-md-8 text-center">
+          <h3>Enjoyed this article?</h3>
+          <p class="text-muted mb-4">Subscribe to our newsletter for more content like this</p>
+          <form class="d-flex justify-content-center">
+            <div class="input-group" style="max-width: 400px;">
+              <input type="email" class="form-control" placeholder="Your email address">
+              <button class="btn btn-primary" type="submit">Subscribe</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div> {% endcomment %}
+{% endblock %}

@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Blog{% endblock %}
+{% block content %}
+  {% if category %}<h3 class="mb-3">Category: {{ category.name }}</h3>{% endif %}
+  {% if tag %}<h3 class="mb-3">Tag: {{ tag.name }}</h3>{% endif %}
+
+  <div class="row g-4">
+    {% for post in posts %}
+      <div class="col-md-6 col-lg-4">
+        <div class="card h-100 shadow-sm border-0">
+          <div class="card-body">
+            <a class="stretched-link text-decoration-none" href="{{ post.get_absolute_url }}">
+              <h5 class="card-title">{{ post.title }}</h5>
+            </a>
+            {% if post.excerpt %}<p class="text-muted">{{ post.excerpt }}</p>{% endif %}
+            <div class="small text-secondary">
+              {% if post.category %}<a href="{{ post.category.get_absolute_url }}">{{ post.category.name }}</a> · {% endif %}
+              {{ post.published_at|date:"M d, Y" }}
+            </div>
+            <div class="mt-2 small">
+              {% for t in post.tags.all %}
+                <a href="{{ t.get_absolute_url }}" class="badge bg-light text-dark me-1">#{{ t.name }}</a>
+              {% empty %}{% endfor %}
+            </div>
+          </div>
+        </div>
+      </div>
+    {% empty %}
+      <div class="col-12"><p>No posts yet.</p></div>
+    {% endfor %}
+  </div>
+
+  {% if is_paginated %}
+    <nav class="mt-4">
+      <ul class="pagination">
+        {% if page_obj.has_previous %}
+          <li class="page-item"><a class="page-link" href="?page={{ page_obj.previous_page_number }}">Previous</a></li>
+        {% endif %}
+        <li class="page-item disabled"><span class="page-link">Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span></li>
+        {% if page_obj.has_next %}
+          <li class="page-item"><a class="page-link" href="?page={{ page_obj.next_page_number }}">Next</a></li>
+        {% endif %}
+      </ul>
+    </nav>
+  {% endif %}
+{% endblock %}
